@@ -19,7 +19,7 @@ await connectDB()
 await connectCloudinary()
 
 // Allow CORS for specific origins
-const allowedOrigins = ['http://localhost:5173']
+const allowedOrigins = ['http://localhost:5173', 'https://cart-lbh9.vercel.app']
 
 app.post('/stripe', express.raw({ type: 'application/json' }), stripeWebhooks)
 
