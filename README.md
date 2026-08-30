@@ -168,6 +168,3 @@ stripe listen --forward-to localhost:4000/stripe
     │   └── App.jsx      # Main application router
 
 ```
-
-```
-
