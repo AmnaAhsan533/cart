@@ -1,6 +1,6 @@
 import authUser from "../middlewares/authUser.js";
 import express from 'express';
-import { getAllOrders, getUserOrders, placeOrderCOD, placeOrderStripe } from "../controllers/orderContoller.js";
+import { getAllOrders, getUserOrders, placeOrderCOD, placeOrderStripe } from "../controllers/orderController.js";
 import authSeller from "../middlewares/authSeller.js";
 
 const orderRouter = express.Router()

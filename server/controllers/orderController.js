@@ -93,7 +93,7 @@ export const placeOrderStripe = async (req, res)=>{
             cancel_url: `${origin}/cart`,
             metadata:{
                 orderId : order._id.toString(),
-                userId,
+                userId: userId.toString(),
             }
         })
         return res.json({success: true, url: session.url})
@@ -118,7 +118,7 @@ export const stripeWebhooks = async (req, res)=>{
             process.env.STRIPE_WEBHOOK_SECRET
         );
     } catch (error) {
-        res.status(400).send(`Webhook Error: ${error.message}`)
+        return res.status(400).send(`Webhook Error: ${error.message}`)
     }
 
     // handle the event
@@ -159,8 +159,10 @@ export const stripeWebhooks = async (req, res)=>{
             console.error(`Unhandled event type ${event.type}`)
             break;
     }
-    return res.json({recieved: true})
+    return res.json({received: true})
 }
+
+
 
 // Get Orders by User Id : /api/order/user
 
